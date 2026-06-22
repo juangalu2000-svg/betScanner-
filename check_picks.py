@@ -188,9 +188,14 @@ async def main():
                 continue
 
             # Procesar en orden cronológico (Telethon los da del más nuevo al más viejo)
-            for msg in reversed(mensajes):
+            for i, msg in enumerate(reversed(mensajes)):
                 if not msg.text:
                     continue
+                # DEBUG: mostrar los primeros 3 mensajes en crudo
+                if i < 3:
+                    print(f"--- DEBUG msg {msg.id} ---")
+                    print(repr(msg.text[:400]))
+                    print("--- fin debug ---")
                 parser = PARSERS[tipo]
                 picks = parser(msg.text)
                 for pick in picks:
